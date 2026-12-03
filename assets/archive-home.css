@@ -115,3 +115,12 @@ main{max-width:1400px;margin:auto;padding:42px clamp(18px,5vw,68px) 82px}
   .row-copy h3{font-size:1.02rem}
   .row-copy p{font-size:.76rem}
 }
+
+/* Side-image layout: compact artwork beside the week details */
+.week-row-card{grid-template-columns:62px minmax(0,1fr) 112px 38px;min-height:112px;gap:18px}
+.row-art{display:block;width:104px;height:76px;justify-self:end;opacity:.82;border-radius:12px;mask-image:none;-webkit-mask-image:none;overflow:hidden;border:1px solid rgba(47,59,255,.10);background:#eaf1ff}
+.row-art:after{background:linear-gradient(135deg,rgba(47,59,255,.08),rgba(255,211,79,.12))}
+.row-art img{width:100%;height:100%;object-fit:cover;filter:saturate(.62) contrast(.96);mix-blend-mode:normal}
+.week-row-card:hover .row-art{opacity:1}
+@media(max-width:760px){.week-row-card{grid-template-columns:48px minmax(0,1fr) 74px;gap:11px;min-height:92px}.row-art{display:block;width:68px;height:54px;opacity:.72}.week-row-card .card-arrow{display:none}}
+@media(max-width:420px){.week-row-card{grid-template-columns:42px minmax(0,1fr) 56px;gap:9px;padding:10px}.row-art{width:52px;height:48px}.row-number{width:40px;height:40px}.row-copy p{display:none}}
