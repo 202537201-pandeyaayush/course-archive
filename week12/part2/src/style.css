@@ -69,3 +69,7 @@ html[data-theme="light"] .weather-app,html:not([data-theme]) .weather-app{backgr
 html[data-theme="light"] .weather-search,html:not([data-theme]) .weather-search,html[data-theme="light"] .weather-current,html:not([data-theme]) .weather-current,html[data-theme="light"] .forecast-day,html:not([data-theme]) .forecast-day{background:#fff!important;color:#17213b!important;border-color:#e0e6f1!important}
 html[data-theme="light"] .metric,html:not([data-theme]) .metric,html[data-theme="light"] .saved-place,html:not([data-theme]) .saved-place{background:#eaf0fb!important;color:#17213b!important}
 html[data-theme="light"] .weather-tabs button,html:not([data-theme]) .weather-tabs button,html[data-theme="light"] .weather-theme,html:not([data-theme]) .weather-theme,html[data-theme="light"] .weather-switch button,html:not([data-theme]) .weather-switch button{background:#e3e9f3!important;color:#25324a!important}
+
+/* Counter history exercise */
+.history-counter>strong{display:block;font-size:42px;color:#2457c5;margin:4px 0 14px}.history-list{margin:12px 0 0;padding-left:24px;color:#59657d}.history-list li{padding:5px 0;border-bottom:1px solid #e2e8f6}
+html[data-theme="dark"] .history-list{color:#afbdd6}html[data-theme="dark"] .history-list li{border-color:#344461}
