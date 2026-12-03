@@ -1,0 +1,43 @@
+:root{--ink:#15233b;--muted:#64748b;--blue:#2563eb;--blue2:#1d4ed8;--yellow:#f4cf55;--line:#dce5f2;--surface:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f4f7fc;color:var(--ink);font:15px/1.6 "Bricolage Grotesque",Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 10% 5%,rgba(37,99,235,.08),transparent 28%),radial-gradient(circle at 90% 35%,rgba(244,207,85,.12),transparent 25%)}
+.shell{width:min(1040px,calc(100% - 36px));margin:28px auto 70px;padding:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#101828;color:#fff;padding:13px 18px;border-radius:15px;margin-bottom:18px;box-shadow:0 10px 24px rgba(16,24,40,.14)}
+.brand{font-size:13px;font-weight:800;letter-spacing:.04em;color:#fff}
+.brand b{display:inline-grid;place-items:center;background:var(--yellow);color:#17233a;border-radius:9px;width:34px;height:34px;margin-right:9px}
+.back{color:#fff!important;text-decoration:none;font-weight:750;padding:8px 12px;border:1px solid #ffffff38;border-radius:9px;transition:.2s}
+.back:hover{background:#ffffff18;transform:translateY(-2px)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#1747a6,#2563eb 65%,#3978f6)!important;color:#fff!important;border:0!important;border-radius:22px!important;padding:clamp(24px,5vw,44px)!important;box-shadow:0 18px 40px rgba(37,99,235,.18)!important}
+.hero:after{content:"13";position:absolute;right:24px;bottom:-65px;font-size:220px;line-height:1;font-weight:900;color:rgba(255,255,255,.08);pointer-events:none}
+.kicker{color:var(--yellow)!important;font-size:11px;font-weight:900;letter-spacing:.16em}
+.hero h1{position:relative;z-index:1;color:#fff;font-size:clamp(32px,5vw,52px);letter-spacing:-.04em;margin:12px 0}
+.hero h1 span{color:var(--yellow)!important}
+.hero .lead{position:relative;z-index:1;color:#e5edff!important;max-width:650px;margin:0}
+.card,.task{background:#fff!important;border:1px solid var(--line)!important;border-radius:17px!important;padding:clamp(20px,3vw,30px)!important;box-shadow:0 9px 28px rgba(22,42,75,.07)!important}
+.card{margin-top:18px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.task{display:block;text-decoration:none;color:var(--ink)!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+.task:hover{transform:translateY(-6px)!important;box-shadow:0 18px 38px rgba(22,42,75,.14)!important;border-color:#a9c4ff!important}
+.num{display:inline-grid;place-items:center;min-width:36px;height:32px;padding:0 9px;background:var(--yellow);color:#27334a!important;border-radius:10px;font-size:12px;font-weight:900;letter-spacing:.04em}
+.task h2{font-size:20px;letter-spacing:-.02em;margin:12px 0 5px;color:var(--ink)}
+.task p,.hint{color:var(--muted)!important}
+h2,h3{letter-spacing:-.025em}
+label{color:#24344e}
+input,select,textarea{border:1px solid #cbd7e8!important;border-radius:10px!important;background:#fff!important;color:#17243b!important;padding:12px 13px!important;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(37,99,235,.15)!important;border-color:var(--blue)!important}
+input[type=checkbox],input[type=radio]{accent-color:var(--blue);width:auto!important}
+button,.btn{border:0!important;border-radius:10px!important;background:var(--blue)!important;color:#fff!important;padding:11px 17px!important;font:inherit!important;font-weight:850!important;cursor:pointer;transition:.2s}
+button:hover,.btn:hover{background:var(--blue2)!important;transform:translateY(-2px)}
+button.secondary{background:#eaf0fa!important;color:#233653!important}
+button.secondary:hover{background:#dce8fb!important}
+.actions{gap:10px}
+.progress{background:#e8eef8!important;border-radius:99px}
+.progress i{background:var(--blue)!important}
+.pill{background:#fff4c9!important;color:#755600!important;border-radius:99px!important;padding:5px 10px!important}
+.success{background:#eaf8ef!important;color:#17633a!important;border:1px solid #ccebd7}
+.error{color:#b42318!important}
+.grid{gap:14px}
+hr{border-color:var(--line)!important}
+@media(max-width:680px){.shell{width:min(100% - 24px,1040px);margin:12px auto 40px}.top{padding:11px 12px}.cards{grid-template-columns:1fr}.hero:after{font-size:140px;right:10px;bottom:-35px}.grid{grid-template-columns:1fr}.actions button{flex:1}}
