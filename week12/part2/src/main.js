@@ -1,6 +1,5 @@
 import React,{useEffect,useState}from"react";
 import{createRoot}from"react-dom/client";
-import"./style.css";
 const h=React.createElement;
 function Section({n,title,desc,children,code}){return h("section",{className:"panel"},h("div",{className:"panelhead"},h("span",{className:"num"},n),h("div",null,h("small",null,"WEEK 12 · PART 2"),h("h2",null,title))),h("p",{className:"desc"},desc),h("div",{className:"demo"},children),code&&h("details",null,h("summary",null,"View React code"),h("pre",null,code)))}
 function App(){
