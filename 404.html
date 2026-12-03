@@ -1,106 +1,31 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Page not found - Aayush Pandey Web Programming Course Archive">
-    <title>404 - Page Not Found | Aayush Pandey</title>
-
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="stylesheet" href="week10_2/week10.css">
-
-    <style>
-        .error-container {
-            max-width: 850px;
-            margin: 70px auto;
-            padding: 30px 24px;
-            text-align: center;
-        }
-
-        .error-code {
-            color: #2563eb;
-            font-size: clamp(5rem, 15vw, 9rem);
-            font-weight: 800;
-            line-height: 1;
-            margin: 0 0 15px;
-        }
-
-        .error-container h1 {
-            font-size: 2rem;
-            margin-bottom: 15px;
-        }
-
-        .error-message {
-            max-width: 550px;
-            margin: 0 auto 30px;
-            line-height: 1.7;
-        }
-
-        .error-actions {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 25px;
-        }
-
-        .action-link {
-            display: inline-block;
-            padding: 12px 22px;
-            border-radius: 8px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            font-weight: 700;
-        }
-
-        .action-link:hover {
-            background: #1d4ed8;
-        }
-
-        .action-link.alt {
-            background: #1f2937;
-        }
-
-        .action-link.alt:hover {
-            background: #374151;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Page not found in Aayush Pandey's Web Programming course archive.">
+<title>404 | Aayush Pandey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#f4f7fc;color:#15233b;font:16px/1.6 "Bricolage Grotesque",system-ui,sans-serif;display:grid;place-items:center;padding:24px}
+main{width:min(680px,100%);background:#fff;border:1px solid #dce5f2;border-radius:24px;padding:clamp(28px,6vw,54px);text-align:center;box-shadow:0 22px 60px rgba(22,42,75,.1)}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#15233b;font-weight:850;font-size:13px;letter-spacing:.06em}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#f4cf55}
+.code{font-size:clamp(84px,20vw,140px);line-height:.95;font-weight:900;letter-spacing:-.08em;color:#2563eb;margin:30px 0 12px}
+h1{font-size:clamp(26px,5vw,38px);margin:0 0 10px}.message{color:#64748b;max-width:470px;margin:0 auto 28px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+a{display:inline-block;text-decoration:none;padding:12px 18px;border-radius:10px;background:#2563eb;color:#fff;font-weight:850;transition:.2s}
+a:hover{background:#1d4ed8;transform:translateY(-2px)}a.alt{background:#101828}a.alt:hover{background:#26364d}
+</style>
 </head>
-
 <body>
-
-    <header class="bar">
-        <nav aria-label="Main navigation">
-            <a href="index.html">Web Programming</a>
-            <span aria-hidden="true"> / </span>
-            <a href="week10_2/index.html">Week 10</a>
-            <span aria-hidden="true"> / </span>
-            <span aria-current="page">404 Error</span>
-        </nav>
-    </header>
-
-    <main class="error-container">
-        <p class="error-code">404</p>
-
-        <h1>Page Not Found</h1>
-
-        <p class="error-message">
-            Sorry! The page you are looking for may have been moved,
-            deleted, or the link may be incorrect.
-        </p>
-
-        <div class="error-actions">
-            <a class="action-link" href="week10_2/index.html">
-                Back to Week 10
-            </a>
-
-            <a class="action-link alt" href="index.html">
-                Course Archive Home
-            </a>
-        </div>
-    </main>
-
+<main>
+<div class="brand"><span class="mark">AP</span> AAYUSH PANDEY · 202537201</div>
+<div class="code">404</div>
+<h1>Page not found</h1>
+<p class="message">This page may have moved, or its link may be incorrect. Return to the course archive and open the assignment from its week page.</p>
+<div class="actions"><a href="index.html">Course archive home</a><a class="alt" href="week13/index.html">Week 13 projects</a></div>
+</main>
 </body>
 </html>
