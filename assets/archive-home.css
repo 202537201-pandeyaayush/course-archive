@@ -94,3 +94,24 @@ main{max-width:1400px;margin:auto;padding:42px clamp(18px,5vw,68px) 82px}
 .week-row-card .card-arrow{position:relative;z-index:1;width:39px;height:39px;font-size:1.2rem}
 @media(max-width:760px){.week-row-card{grid-template-columns:58px minmax(0,1fr) 35px;gap:14px;padding:14px;min-height:112px}.row-number{width:52px;height:52px;font-size:1rem}.row-art{display:none}.row-copy h3{font-size:1.04rem}.row-copy p{font-size:.78rem}.row-kicker{font-size:.58rem}}
 @media(max-width:420px){.week-row-card{grid-template-columns:48px minmax(0,1fr) 30px;gap:11px;padding:12px}.row-number{width:45px;height:45px;border-radius:12px;font-size:.9rem}.week-row-card .card-arrow{width:30px;height:30px}.row-copy h3{font-size:.96rem}.row-copy p{font-size:.74rem}}
+
+
+/* Refined coursework rows: images are decorative accents, never thumbnails */
+.week-list{gap:10px}
+.week-row-card{grid-template-columns:64px minmax(0,1fr) 78px 38px;gap:18px;min-height:104px;padding:12px 18px;border-radius:15px}
+.week-row-card:before{background:linear-gradient(90deg,#fff 0%,#fff 72%,rgba(238,241,255,.72) 100%)}
+.row-number{width:52px;height:52px;border-radius:13px;font-size:1.02rem}
+.row-copy h3{font-size:1.12rem}
+.row-copy p{margin-top:4px;font-size:.8rem}
+.row-art{width:72px;height:52px;justify-self:end;border-radius:9px;opacity:.28;mask-image:linear-gradient(90deg,transparent 0%,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 38%)}
+.row-art:after{background:linear-gradient(135deg,rgba(47,59,255,.18),rgba(255,228,92,.18))}
+.row-art img{filter:grayscale(.35) saturate(.45);mix-blend-mode:multiply}
+.week-row-card .card-arrow{width:34px;height:34px}
+.week-row-card:hover .row-art{opacity:.48}
+@media(max-width:760px){
+  .week-row-card{grid-template-columns:52px minmax(0,1fr) 32px;gap:12px;min-height:92px;padding:11px 13px}
+  .row-number{width:46px;height:46px}
+  .row-art{display:none}
+  .row-copy h3{font-size:1.02rem}
+  .row-copy p{font-size:.76rem}
+}
