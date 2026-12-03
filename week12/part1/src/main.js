@@ -1,6 +1,5 @@
 import React,{useMemo,useState} from "react";
 import{createRoot}from"react-dom/client";
-import"./style.css";
 const h=React.createElement;
 const products=[{id:1,name:"Canvas Tote",price:24},{id:2,name:"Studio Headphones",price:89},{id:3,name:"Ceramic Mug",price:18},{id:4,name:"Minimal Watch",price:126}];
 function Section({n,title,desc,children,code}){return h("section",{className:"panel"},h("div",{className:"panelhead"},h("span",{className:"num"},n),h("div",null,h("small",null,"WEEK 12 · PART 1"),h("h2",null,title))),h("p",{className:"desc"},desc),h("div",{className:"demo"},children),code&&h("details",null,h("summary",null,"View React code"),h("pre",null,code)))}
