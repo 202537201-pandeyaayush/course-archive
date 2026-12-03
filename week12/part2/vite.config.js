@@ -1,14 +1,15 @@
-import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  root: "src",
+  root: ".",
   base: "./",
   plugins: [react()],
   build: {
-    outDir: "../dist",
+    outDir: "dist",
     emptyOutDir: true,
-    rollupOptions: { input: { main: resolve("src/index.html") } }
+    rollupOptions: {
+      input: "src/index.html"
+    }
   }
 });
