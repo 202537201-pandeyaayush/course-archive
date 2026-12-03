@@ -21,3 +21,28 @@
 .cart-total{text-align:center;color:#2457c5;font-size:19px;margin:13px 0 0}
 @media(max-width:760px){.cart-shop{grid-template-columns:1fr}.cart-summary{position:static}.cart-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:430px){.cart-products{grid-template-columns:1fr}.cart-product-card img{height:185px}}
+
+
+/* Multiplayer lifted-state score counter */
+.score-game{display:flex;flex-direction:column;gap:18px}
+.score-total{background:linear-gradient(120deg,#2864e8,#5143df);color:#fff;text-align:center;padding:20px;border-radius:14px;display:flex;flex-direction:column;gap:5px}
+.score-total>span{font-size:12px;letter-spacing:.06em;opacity:.9}
+.score-total>strong{font-size:38px;line-height:1.15}
+.score-total>p{margin:4px 0 0;font-size:13px}
+.score-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.score-player{background:#fff;border:1px solid #dfe5ef;border-radius:14px;padding:20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.score-emoji{font-size:30px;line-height:1.2}
+.score-player h3{margin:0;font-size:17px}
+.player-points{font-size:38px;color:#2864e8;line-height:1.2}
+.score-actions{display:flex;gap:10px;margin-top:6px}
+.score-actions button{width:44px;height:42px;border:0;border-radius:9px;font-size:21px;font-weight:800;cursor:pointer}
+.score-minus{background:#fff1ef;color:#bd6259}.score-plus{background:#dcfce8;color:#147a43}
+.score-actions button:disabled{opacity:.4;cursor:not-allowed}
+.score-roundbar{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#f0f3f8;padding:14px 17px;border-radius:12px}
+.score-roundbar p{margin:3px 0;color:#536176;font-size:13px}
+.score-next{border:0;border-radius:8px;background:#dcfce8;color:#147a43;font-weight:800;padding:11px 16px;cursor:pointer;white-space:nowrap}
+.score-activity-title{font-size:16px;margin:2px 0 -9px}
+.score-activity{background:#f7f9fc;border-radius:9px;padding:10px 13px;min-height:42px}
+.score-activity p{margin:3px 0;color:#59657d;font-size:12px}
+.score-reset{align-self:center;border:0;border-radius:9px;background:#1d293e;color:white;padding:11px 17px;font-weight:800;cursor:pointer}
+@media(max-width:520px){.score-players{grid-template-columns:1fr}.score-roundbar{align-items:flex-start;flex-direction:column}.score-next{width:100%}}
