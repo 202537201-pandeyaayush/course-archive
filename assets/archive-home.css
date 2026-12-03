@@ -73,3 +73,24 @@ main{max-width:1400px;margin:auto;padding:42px clamp(18px,5vw,68px) 82px}
 @media(max-width:680px){.topbar{height:62px;padding:0 16px}.nav-actions{gap:12px}.nav-actions>a{font-size:.78rem}.nav-actions>a:first-child{display:none}.back{padding:8px 14px}.hero{padding:42px 19px 27px}.hero-inner{grid-template-columns:1fr;gap:27px}.hero-copy{padding:0}.hero-overline{margin-top:19px}.hero h1{font-size:clamp(3.6rem,15vw,5.7rem)}.hero-description{margin-top:16px}.hero-visual{height:300px;transform:none;border-radius:19px}.hero-bottom{margin-top:22px;font-size:.55rem;gap:9px}.scroll-line{max-width:55px}main{padding:30px 16px 55px}.overview{grid-template-columns:1fr;gap:12px;margin-bottom:45px}.progress-panel,.profile-panel{min-height:150px;padding:20px}.section-heading{display:block;margin-bottom:19px}.section-heading>p{margin-top:9px}.masonry-grid{grid-template-columns:1fr;grid-auto-rows:auto;gap:15px}.tile-large,.tile-medium,.tile-wide{grid-column:1;grid-row:auto}.week-card{min-height:0}.card-image{height:175px}.card-content{min-height:92px;grid-template-columns:46px minmax(0,1fr) 32px;padding:14px 15px}.num{width:44px;height:44px}.card-copy h3{font-size:1.05rem}.card-copy p{font-size:.82rem}.site-footer{font-size:.78rem}.site-footer>a{margin-left:4px}}
 @media(hover:none){.week-card:hover{--lift:0px;box-shadow:0 5px 15px rgba(31,45,94,.055)}.week-card:active{transform:scale(.985)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+
+/* Coursework index: editorial week-by-week rows */
+.week-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.week-row{min-width:0}
+.week-row-card{--rx:0deg;--ry:0deg;--lift:0px;min-height:126px;display:grid;grid-template-columns:76px minmax(0,1fr) minmax(130px,220px) 42px;align-items:center;gap:22px;padding:15px 20px;position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(100deg,#fff 0%,#fff 58%,rgba(238,241,255,.88) 100%);text-decoration:none;box-shadow:0 5px 15px rgba(31,45,94,.045);transition:transform .24s ease,box-shadow .25s,border-color .25s}
+.week-row-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.94) 54%,rgba(238,241,255,.5) 100%)}
+.week-row-card:hover{--lift:-4px;border-color:rgba(47,59,255,.48);transform:translateY(var(--lift));box-shadow:0 17px 34px rgba(47,59,255,.12),0 6px 14px rgba(16,24,40,.05)}
+.row-number{width:62px;height:62px;display:grid;place-items:center;border-radius:16px;background:var(--sun);color:var(--ink);font-size:1.12rem;font-weight:900;letter-spacing:-.04em;box-shadow:inset 0 -3px 0 rgba(16,24,40,.06);transition:transform .25s}
+.week-row-card:hover .row-number{transform:rotate(-6deg) scale(1.06)}
+.row-copy{min-width:0;position:relative;z-index:1}
+.row-kicker{display:block;color:var(--blue);font-size:.63rem;font-weight:900;letter-spacing:.15em;margin-bottom:3px}
+.row-copy h3{font-size:1.18rem;line-height:1.2;letter-spacing:-.035em;margin:0}
+.row-copy p{font-size:.84rem;line-height:1.45;color:var(--muted);margin:6px 0 0;max-width:720px}
+.row-art{height:91px;position:relative;display:block;overflow:hidden;border-radius:11px;opacity:.72;mask-image:linear-gradient(90deg,transparent 0%,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 30%)}
+.row-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(47,59,255,.08),rgba(16,24,40,.18))}
+.row-art img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.55) contrast(.95);transition:transform .55s,opacity .3s}
+.week-row-card:hover .row-art img{transform:scale(1.07);opacity:.95}
+.week-row-card .card-arrow{position:relative;z-index:1;width:39px;height:39px;font-size:1.2rem}
+@media(max-width:760px){.week-row-card{grid-template-columns:58px minmax(0,1fr) 35px;gap:14px;padding:14px;min-height:112px}.row-number{width:52px;height:52px;font-size:1rem}.row-art{display:none}.row-copy h3{font-size:1.04rem}.row-copy p{font-size:.78rem}.row-kicker{font-size:.58rem}}
+@media(max-width:420px){.week-row-card{grid-template-columns:48px minmax(0,1fr) 30px;gap:11px;padding:12px}.row-number{width:45px;height:45px;border-radius:12px;font-size:.9rem}.week-row-card .card-arrow{width:30px;height:30px}.row-copy h3{font-size:.96rem}.row-copy p{font-size:.74rem}}
