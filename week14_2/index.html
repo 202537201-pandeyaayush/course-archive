@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2F3BFF">
+  <meta name="description" content="Week 14_2 Node.js lab, exercises, grade challenge, and personal-page update by Aayush Pandey, Gachon University.">
+  <title>Week 14_2 — Introduction to Node.js | Aayush Pandey</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .grade-hero { min-height: 430px; }
+    .calculator-section { background: #eff0e6; }
+    .calculator-panel { padding: 20px; border: 1px solid var(--line); background: var(--panel); }
+    .calculator-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .calculator-actions button {
+      min-height: 40px; padding: 9px 13px; border: 1px solid var(--green);
+      background: var(--green); color: white; font-size: .72rem; font-weight: 750;
+    }
+    .calculator-actions button.secondary { background: var(--panel); color: var(--green); }
+    .calculator-actions button:hover { border-color: var(--ink); background: var(--ink); color: white; }
+    .calculator-actions p { flex: 1 1 220px; margin: 0; color: var(--muted); font-size: .7rem; }
+    .table-scroll { overflow-x: auto; }
+    .student-table, .results-table { width: 100%; border-collapse: collapse; text-align: left; }
+    .student-table { min-width: 650px; }
+    .student-table th, .results-table th {
+      padding: 11px 9px; border-bottom: 1px solid var(--line); color: var(--green);
+      font-size: .66rem; font-weight: 850; letter-spacing: .06em; text-transform: uppercase;
+    }
+    .student-table td, .results-table td { padding: 9px; border-bottom: 1px solid var(--line); font-size: .74rem; }
+    .student-table input {
+      width: 100%; min-width: 74px; min-height: 38px; padding: 7px 9px;
+      border: 1px solid var(--line); background: white; color: var(--ink); font-size: .74rem;
+    }
+    .student-table input[aria-invalid="true"] { border-color: var(--red); }
+    .student-table input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+    .student-table td:first-child { width: 50px; color: var(--orange); font-weight: 850; }
+    .calculator-message { min-height: 22px; margin: 12px 0 0; color: var(--muted); font-size: .72rem; }
+    .calculator-message.error { color: var(--red); font-weight: 750; }
+    .results-section { background: var(--panel); }
+    .grade-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .summary-card { padding: 16px; border: 1px solid var(--line); background: var(--paper); }
+    .summary-card span { display: block; margin-bottom: 12px; color: var(--muted); font-size: .65rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .summary-card strong { color: var(--green); font-family: Georgia, serif; font-size: 1.65rem; font-weight: 500; }
+    .results-table { min-width: 440px; }
+    .grade-badge { display: inline-grid; min-width: 32px; min-height: 28px; place-items: center; background: var(--lime); color: var(--ink); font-weight: 850; }
+    .run-command {
+      overflow-x: auto; margin: 0; padding: 16px; background: var(--ink);
+      color: #dceaa1; font-size: .78rem; line-height: 1.7;
+    }
+    .cli-note { margin: 16px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.6; }
+    .cli-note a { color: var(--green); font-weight: 800; }
+    .grade-boundaries { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; border: 1px solid var(--line); background: var(--line); }
+    .grade-boundaries span { padding: 14px; background: var(--paper); color: var(--muted); font-size: .7rem; text-align: center; }
+    .grade-boundaries b { display: block; margin-bottom: 5px; color: var(--green); font-family: Georgia, serif; font-size: 1.2rem; }
+    .task-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .task-card {
+      min-height: 230px; padding: 20px; border: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .task-card > b { color: var(--orange); font-size: .68rem; letter-spacing: .12em; }
+    .task-card h3 { margin: 28px 0 10px; font-family: Georgia, serif; font-size: 1.15rem; }
+    .task-card p { color: var(--muted); font-size: .74rem; line-height: 1.65; }
+    .task-card code { color: var(--green); font-size: .68rem; }
+    .task-card a { display: inline-block; margin-top: 8px; color: var(--green); font-size: .72rem; font-weight: 850; }
+    .exercise-table { width: 100%; border-collapse: collapse; }
+    .exercise-table th, .exercise-table td { padding: 13px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+    .exercise-table th { color: var(--green); font-size: .68rem; text-transform: uppercase; }
+    .exercise-table td { color: var(--muted); font-size: .72rem; }
+    .exercise-table td:first-child { width: 95px; color: var(--orange); font-weight: 850; }
+    .exercise-table code { color: var(--ink); }
+    .personal-node-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .personal-node-grid article { padding: 18px; border: 1px solid var(--line); background: var(--paper); }
+    .personal-node-grid h3 { margin: 0 0 8px; font-family: Georgia, serif; }
+    .personal-node-grid p { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.65; }
+    .personal-node-grid code { color: var(--green); }
+    .server-preview { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(260px, 1.3fr); gap: 12px; }
+    .server-preview-panel, .server-preview-result { min-height: 220px; border: 1px solid var(--line); background: var(--paper); }
+    .server-preview-panel { padding: 16px; }
+    .server-preview-panel p { color: var(--muted); font-size: .72rem; }
+    .server-route-button { display: block; width: 100%; margin: 7px 0; min-height: 42px; border: 1px solid var(--line); background: white; color: var(--ink); text-align: left; font-size: .72rem; }
+    .server-route-button:hover { border-color: var(--green); }
+    .server-preview-result { padding: 18px; background: var(--ink); color: #dceaa1; }
+    .server-preview-result strong { display: block; margin-bottom: 12px; color: white; }
+    .server-preview-result pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    @media (max-width: 650px) {
+      .calculator-panel { padding: 14px; }
+      .grade-summary { grid-template-columns: 1fr; }
+      .summary-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .summary-card span { margin: 0; }
+      .grade-boundaries { grid-template-columns: repeat(2, 1fr); }
+      .grade-boundaries span:last-child { grid-column: 1 / -1; }
+      .task-grid { grid-template-columns: 1fr; }
+      .personal-node-grid { grid-template-columns: 1fr; }
+      .server-preview { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="wordmark" href="../index.html" aria-label="Coursework home">XH<span>.</span></a>
+      <nav aria-label="Page navigation">
+        <a href="#tasks">Four tasks</a>
+        <a href="#calculator">Challenge</a>
+        <a href="#exercises">Exercises 1–4</a>
+        <a href="#personal-node">Personal page</a>
+      </nav>
+      <a class="header-link" href="../index.html">Coursework <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="main-content">
+      <section class="lesson-hero grade-hero" aria-labelledby="lesson-title">
+        <p class="eyebrow">WEEK 14_2 <span>/</span> NODE.JS CHALLENGE</p>
+        <h1 id="lesson-title">Grades in.<br /><em>Report out.</em></h1>
+        <p class="lesson-intro">Complete the four Friday tasks: build an HTTP server, finish Practice Challenge page 13, practice the core Node.js exercises, and update the personal coursework page.</p>
+        <p class="student-byline">Aayush Pandey <span>·</span> Student ID 202537201</p>
+        <div class="render-flow" aria-label="Grade calculator flow">
+          <span><b>1</b> Enter scores</span><i>→</i>
+          <span><b>2</b> Calculate</span><i>→</i>
+          <span><b>3</b> Save report</span>
+        </div>
+      </section>
+
+      <section class="section" id="tasks" aria-labelledby="tasks-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">REQUIRED DELIVERABLES</p><h2 id="tasks-title">Four tasks · 25% each</h2></div>
+          <p class="section-note">A complete Week 14_2 submission includes server work, exercises, the challenge, and the personal-page update.</p>
+        </div>
+        <div class="task-grid">
+          <article class="task-card">
+            <b>01 · 25%</b>
+            <h3>Simple Node server</h3>
+            <p>Built-in <code>http</code> server with GET routes, JSON response, 404 handling, and an environment-controlled port.</p>
+            <a href="#cli">Open lab setup ↓</a>
+          </article>
+          <article class="task-card">
+            <b>02 · 25%</b>
+            <h3>Practice Challenge page 13</h3>
+            <p>Input student scores, calculate averages and letter grades, validate data, and export <code>grades.json</code>.</p>
+            <a href="#calculator">Open challenge ↓</a>
+          </article>
+          <article class="task-card">
+            <b>03 · 25%</b>
+            <h3>Practice Exercises 1–4</h3>
+            <p>File reading, CommonJS modules, directory listing, and a small HTTP server with <code>GET</code> routes.</p>
+            <a href="#exercises">View exercises ↓</a>
+          </article>
+          <article class="task-card">
+            <b>04 · 25%</b>
+            <h3>Personal page update</h3>
+            <p>Add visible Node.js coursework elements to the portfolio: server concepts, a live lab link, and project evidence.</p>
+            <a href="#personal-node">Review update ↓</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="lab-preview" aria-labelledby="lab-preview-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">LAB · SIMPLE NODE SERVER</p><h2 id="lab-preview-title">Check every route.</h2></div>
+          <p class="section-note">GitHub Pages cannot start a real Node process, so this browser preview demonstrates the server's GET routes.</p>
+        </div>
+        <div class="server-preview">
+          <div class="server-preview-panel">
+            <p><strong>PORT</strong> 3000 from <code>.env</code></p>
+            <button class="server-route-button" type="button" data-route="/">GET / <small>— Welcome</small></button>
+            <button class="server-route-button" type="button" data-route="/time">GET /time <small>— current ISO time</small></button>
+            <button class="server-route-button" type="button" data-route="/data">GET /data <small>— JSON file</small></button>
+            <button class="server-route-button" type="button" data-route="/other">GET /other <small>— 404</small></button>
+          </div>
+          <div class="server-preview-result" role="status" aria-live="polite">
+            <strong id="server-status">Not run yet</strong>
+            <pre id="server-output">Choose a route to preview its response.</pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section calculator-section" id="calculator" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">01 / STUDENTS.JSON</p><h2 id="calculator-title">Enter the class.</h2></div>
+          <p class="section-note">Edit names and three scores per student. Scores must be numbers from 0 to 100.</p>
+        </div>
+        <div class="calculator-panel">
+          <div class="calculator-actions">
+            <button type="button" id="download-input">Download students.json</button>
+            <button type="button" class="secondary" id="download-report">Download grades.json</button>
+            <button type="button" class="secondary" id="reset-scores">Reset sample data</button>
+            <p>Your changes update the report immediately. Download either JSON file or run the Node.js version.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="student-table">
+              <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Score 1</th><th scope="col">Score 2</th><th scope="col">Score 3</th></tr></thead>
+              <tbody id="student-rows"></tbody>
+            </table>
+          </div>
+          <p class="calculator-message" id="calculator-message" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="section results-section" id="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">02 / GRADES.JSON</p><h2 id="results-title">Review the results.</h2></div>
+          <p class="section-note">The class average and grade counts are recalculated whenever you edit a score.</p>
+        </div>
+        <div class="grade-summary" aria-live="polite">
+          <div class="summary-card"><span>Students</span><strong id="student-count">—</strong></div>
+          <div class="summary-card"><span>Class average</span><strong id="class-average">—</strong></div>
+          <div class="summary-card"><span>Passing</span><strong id="passing-count">—</strong></div>
+        </div>
+        <div class="table-scroll">
+          <table class="results-table">
+            <thead><tr><th scope="col">Student</th><th scope="col">Average</th><th scope="col">Grade</th></tr></thead>
+            <tbody id="result-rows"></tbody>
+          </table>
+        </div>
+        <p class="calculator-message" id="grade-counts"></p>
+      </section>
+
+      <section class="section" aria-labelledby="grading-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">GRADING SCALE</p><h2 id="grading-title">Five grade boundaries.</h2></div>
+          <p class="section-note">A score on a boundary receives the higher grade.</p>
+        </div>
+        <div class="grade-boundaries" aria-label="Grade boundaries">
+          <span><b>A</b>90–100</span><span><b>B</b>80–89</span><span><b>C</b>70–79</span><span><b>D</b>60–69</span><span><b>F</b>Below 60</span>
+        </div>
+      </section>
+
+      <section class="section exercise-section" id="cli" aria-labelledby="cli-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">03 / RUN THE SCRIPT</p><h2 id="cli-title">Make the JSON report.</h2></div>
+          <p class="section-note">The CLI reads students.json and writes grades.json in the challenge folder.</p>
+        </div>
+        <pre class="run-command"><code>cd week14_2
+npm run grades
+# or: node challenge/grades.js challenge/students.json challenge/grades.json</code></pre>
+        <p class="cli-note">The sample input is <a href="challenge/students.json">challenge/students.json</a>; the runnable script is <a href="challenge/grades.js">challenge/grades.js</a>. Download your edited input above and replace the sample JSON to calculate your own class.</p>
+      </section>
+
+      <section class="section" id="exercises" aria-labelledby="exercises-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">PRACTICE · EXERCISES 1–4</p><h2 id="exercises-title">Run the Node.js labs.</h2></div>
+          <p class="section-note">Run each exercise from the week14_2 folder and open the source links to inspect the implementation.</p>
+        </div>
+        <table class="exercise-table">
+          <thead><tr><th scope="col">Exercise</th><th scope="col">Run command</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            <tr><td>01 · File read</td><td><code>npm run exercise:read-file</code></td><td><a href="exercises/e1-read-file.js">Read JSON synchronously and asynchronously</a></td></tr>
+            <tr><td>02 · Modules</td><td><code>npm run exercise:modules</code></td><td><a href="exercises/e2-modules/main.js">Use CommonJS exports and imports</a></td></tr>
+            <tr><td>03 · List files</td><td><code>node exercises/e3-list-files.js</code></td><td><a href="exercises/e3-list-files.js">List and measure directory contents</a></td></tr>
+            <tr><td>04 · Gitignore</td><td><code>npm run exercise:gitignore</code></td><td><a href="exercises/e4-gitignore.js">Verify node_modules/ is ignored and never committed</a></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="personal-node" aria-labelledby="personal-node-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">PERSONAL PAGE UPDATE</p><h2 id="personal-node-title">Node.js belongs in the portfolio.</h2></div>
+          <p class="section-note">The Week 14_2 homepage now documents the server, challenge, exercises, and coursework evidence.</p>
+        </div>
+        <div class="personal-node-grid">
+          <article>
+            <h3>Server-side JavaScript</h3>
+            <p>The page explains the difference between browser JavaScript and Node.js, including the filesystem and built-in <code>http</code> module.</p>
+          </article>
+          <article>
+            <h3>Runnable coursework</h3>
+            <p>The personal coursework navigation links directly to the Week 14_1 API page and this Week 14_2 Node.js lab.</p>
+          </article>
+          <article>
+            <h3>Submitted evidence</h3>
+            <p>Source files, CLI commands, a browser calculator, sample JSON, and generated grade-report output are all visible and downloadable.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="../index.html">Coursework home <span aria-hidden="true">↑</span></a>
+      <a href="../week14_1/dist/index.html">Week 14_1 · API Integration <span aria-hidden="true">↗</span></a>
+      <span>Aayush Pandey · ID 202537201</span>
+    </footer>
+  </div>
+  <script type="module" src="./grade-calculator.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "course": "Web Programming",
+  "week": "14_2",
+  "topic": "Node.js HTTP server",
+  "routes": [
+    "/",
+    "/time",
+    "/data"
+  ],
+  "student": {
+    "name": "Aayush Pandey",
+    "studentId": "202537201",
+    "university": "Gachon University",
+    "department": "Computer Science"
+  }
+}

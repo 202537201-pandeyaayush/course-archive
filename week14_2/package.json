@@ -1,0 +1,18 @@
+{
+  "name": "aayush-week14-2-node-fundamentals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Week 14_2 Node.js lab, exercises, grade challenge, and personal-page update by Aayush Pandey",
+  "main": "node-lab/server.js",
+  "scripts": {
+    "start": "node node-lab/server.js",
+    "exercise:read-file": "node exercises/e1-read-file.js",
+    "exercise:modules": "node exercises/e2-modules/main.js",
+    "exercise:list-files": "node exercises/e3-list-files.js",
+    "exercise:gitignore": "node exercises/e4-gitignore.js",
+    "grades": "node challenge/grades.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  }
+}
